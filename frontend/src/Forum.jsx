@@ -9,9 +9,9 @@ import Post from "./Post";
 export default function Forum(){
 
     const FORUM_POSTS = [
-        {key: 0, title: "How should I use my savings?", description: "I need help in using my savings since I don't know what to use it on.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod."], type: "p"},
-        {key: 1, title: "How do interest rates work?", description: "I am trying to buy a car but I don't know what interest is.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod.", "hello", "comment3"], type: "p"},
-        {key: 2, title: "Is buying a house worth it?", description: "I want to buy a house but I don't know the benefits of owning one.", comments: [""], type: "p"}
+        {id: 0, title: "How should I use my savings?", description: "I need help in using my savings since I don't know what to use it on.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod."], type: "p"},
+        {id: 1, title: "How do interest rates work?", description: "I am trying to buy a car but I don't know what interest is.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod.", "hello", "comment3"], type: "p"},
+        {id: 2, title: "Is buying a house worth it?", description: "I want to buy a house but I don't know the benefits of owning one.", comments: [""], type: "p"}
     ]
 
     const [forumList, setForumList] = useState(FORUM_POSTS);
@@ -19,16 +19,16 @@ export default function Forum(){
     const [activeId, setActiveId] = useState(-1);
 
 
-    function addNewComment( comment, key ){
+    function addNewComment( comment, id ){
       const forumListClone = [ ...forumList];
-      forumListClone[key].comments.push(comment);
+      forumListClone[id].comments.push(comment);
       setForumList(forumListClone);
       setOpenState(false);
       setActiveId(null);
     }
 
     function addNewPost(postTitle, postDesc){
-      const newPost = {key: forumList.length, title: postTitle, description: postDesc, comments: [""], type: "p"};
+      const newPost = {id: forumList.length, title: postTitle, description: postDesc, comments: [""], type: "p"};
       const postListClone = [ ...forumList, newPost];
       setForumList(postListClone);
       setOpenState(false);
