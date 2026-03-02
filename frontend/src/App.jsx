@@ -4,34 +4,29 @@ import viteLogo from "./assets/vite.svg";
 import { SHARED_TEST } from "./shared/example.js";
 import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0);
+import { Routes, Route } from "react-router";
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-      <p>Shared test var: {SHARED_TEST}</p>
-    </>
-  );
+import Home from './Home.jsx'
+import Finances from "./Finances.jsx";
+import Forum from "./Forum.jsx";
+import Create from "./Create.jsx";
+import Profile from "./Profile.jsx";
+import Login from "./Login.jsx";
+import WebsiteLayout from "./WebsiteLayout.jsx";
+
+
+
+function App() {
+    return <Routes>
+      <Route path="/" element={<WebsiteLayout />}>
+        <Route index element={<Home />}/>
+        <Route path="/Finances" element={<Finances />} />
+        <Route path="/Forum" element={<Forum />} />
+        <Route path="/Profile" element={<Profile />} />
+        <Route path="/Login" element={<Login />} />
+      </Route>
+
+    </Routes>
 }
 
 export default App
