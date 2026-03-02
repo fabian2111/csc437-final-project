@@ -1,10 +1,8 @@
 
 import { useState } from 'react'
-import Header from './Header.jsx'
-//import AddPosts from './Post.jsx'
 import CreatePost from './CreatePost.jsx';
 import Post from './Post.jsx';
-import Comment from './Comment.jsx';
+
 
 //import AddPosts from './AddPosts.jsx';
 
