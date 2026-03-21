@@ -33,6 +33,10 @@ export default function CreateComment({authToken, postId, updateList}){
     }
 
     return <div className="flex gap-4">
+
+                <div aria-live="polite">
+                        {errorData != "" && <p>{errorData}</p>}
+                     </div>
                 <label className="border-2 rounded-md"><input id="comment" name="comment" aria-label="comment" value={comDesc} onChange={(e) => setComDesc(e.target.value) }></input></label>
                 <button className="text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-md pl-1 pr-1" onClick={submitComment}>Post</button>
             </div>

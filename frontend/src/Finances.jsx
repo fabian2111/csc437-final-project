@@ -29,13 +29,8 @@ export default function Finances(authToken){
 
     const [isOpen, setOpenState] = useState(false);
 
-    //const [trackerList, setTrackerList] = useState(TRACKER_LIST);
-
     const [trackerList, isFetching, errorData, setTrackerList] = useFetch("finances", authToken)
 
-    //  const [goalList, setGoalList] = useState(GOAL_LIST);
-
-    const [postType, setPostType] = useState(null);
 
 
     function updateList(newTracker){
@@ -65,7 +60,6 @@ export default function Finances(authToken){
     //  console.log(trackerList)
 
     return <>
-        {errorData != "" && <p>{errorData}</p>}
         <div className="flex flex-col sm:flex-row sm:justify-between">
             <h1 className="text-3xl">Your Trackers:</h1>
             <button className="p-2 border rounded-md min-w-3xs text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-md pl-1 pr-1" onClick={() => setOpenState(!isOpen)}>Add</button>
@@ -74,17 +68,7 @@ export default function Finances(authToken){
 
 
         { isOpen && <div className="flex justify-center gap-4">
-            {/* <div> */}
-                {/* <p className="text-xl">Select a option:</p> */}
-                {/* <div>
-                    <label htmlFor="post1">Tracker</label>
-                    <input type="radio" id="post1" name="postType" value="tracker" onChange={() => setPostType("tracker")}/>
-                </div> */}
-                {/* <div>
-                    <label htmlFor="post2">Goal</label>
-                    <input type="radio" id="post2" name="postType" value="goal" onChange={() => setPostType("goal")}/>
-                </div> */}
-            {/* </div> */}
+
 
             <div className="flex flex-col flex-wrap max-w-3xs">
                 <p>Enter a title and a spending amount(in dollars) for description</p>
@@ -96,7 +80,10 @@ export default function Finances(authToken){
         <div className="flex flex-col-reverse gap-3">
 
             {isFetching && <p>Loading...</p>}
-            {errorData != "" && <p>{errorData}</p>}
+
+            <div aria-live="polite">
+                {errorData != "" && <p>{errorData}</p>}
+             </div>
 
             <div className="flex flex-col gap-3 md:grid md:grid-cols-3">
                 <AddPosts postlist={trackerList}></AddPosts>
@@ -110,13 +97,6 @@ export default function Finances(authToken){
                 <p className="text-3xl">${totalSpending(trackerList)}</p>
             </div>
         </div>
-
-        {/* Goals */}
-        {/* <div>
-            <p className="text-xl">Your Goals:</p>
-            <AddPosts postlist={trackerList}></AddPosts>
-        </div> */}
-
 
     </>
 

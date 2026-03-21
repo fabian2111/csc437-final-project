@@ -6,15 +6,9 @@ import useFetch from './useFetch.jsx';
 
 export default function Home(authToken){
 
-    const INITIAL_POST_LIST = [
-        { id: 0, title: "Just bought myself a new car!", description: "Thanks to saving my money I can afford a new car!", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod.", "hello"], type: "p"},
-        { id: 1, title: "Tips and Tricks on Saving your money", description: "Don't spend too much money on random stuff that you don't need", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod."], type: "p"},
-        { id: 2, title: "My savings towards a new car", description: "Current: 5000 out of $20000", comments: [""], type: "p"}
-    ]
-
     const [isOpen, setOpenState] = useState(false);
     const [activeId, setActiveId] = useState(-1);
-    //const [postList, setPostList] = useState(INITIAL_POST_LIST);
+
 
     const [postList, isFetching, errorData, setPostList] = useFetch("home", authToken)
 
@@ -59,12 +53,6 @@ export default function Home(authToken){
     return (
         <>
           <h1 className="text-3xl">Welcome</h1>
-          {/* <h2 className="text-2xl">Your Goals:</h2> */}
-
-        {/* Goals tab*/}
-          {/* <div className="flex flex-col gap-1 sm:grid sm:grid-cols-3 m-1">
-            <AddPosts postlist={GOAL_LIST}></AddPosts>
-          </div> */}
 
           <div className="flex justify-between">
             <h2 className="text-2xl">Feed:</h2>
@@ -73,7 +61,10 @@ export default function Home(authToken){
 
           {isFetching && <p>Loading...</p>}
 
-          {errorData != "" && <p>{errorData}</p>}
+
+          <div aria-live="polite">
+            {errorData != "" && <p>{errorData}</p>}
+          </div>
           <div className="flex flex-col gap-1 mr-1 ml-1 sm:items-center">
            {(activeId == -1) && <CreatePost isOpen={isOpen} authToken={authToken} type="home" updateList={updateList}></CreatePost>}
 

@@ -2,18 +2,13 @@ import { useState } from "react";
 
 
 
-export default function CreatePost( {id, isOpen, updateList, type, authToken} ){
-    const [inputValue, setInputValue] = useState("");
+export default function CreatePost( { isOpen, updateList, type, authToken} ){
+
 
     const [postTitle, setPostTitle] = useState("");
     const [postDesc, setPostDesc] = useState("");
 
     async function submitPost(){
-        // if(type == "c"){
-        //     addNewComment(inputValue, id);
-        //     setInputValue("");
-        // }
-        // else if(type == "p"){
 
             let link;
             if(type == "home"){
@@ -25,7 +20,6 @@ export default function CreatePost( {id, isOpen, updateList, type, authToken} ){
             else if (type == "goals"){
                 link = "/api/goals"
             }
-
 
             const response = await fetch(link, {
                 method: "POST",
@@ -48,22 +42,13 @@ export default function CreatePost( {id, isOpen, updateList, type, authToken} ){
 
             }
 
-
-            //addNewPost(postTitle, postDesc);
             setPostTitle("");
             setPostDesc("");
-        // }
 
     }
 
     if(isOpen){
-        // if(type === "c"){
-            // return <div className="flex gap-4">
-            //     <label className="border-2 rounded-md"><input id="comment" name="comment" aria-label="comment" value={inputValue} onChange={(e) => setInputValue(e.target.value)}></input></label>
-            //     <button className="text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-md pl-1 pr-1"onClick={submitPost}>Post</button>
-            // </div>
-        // }
-        // else if(type === "p"){
+
             return <div className="flex flex-col border rounded-md">
                     <p className="text-xl">Title</p>
                     <label className="border-1 rounded-md"><input id="post" name="post" aria-label="title" value={postTitle} onChange={(e) => setPostTitle(e.target.value)}></input></label>
@@ -72,8 +57,6 @@ export default function CreatePost( {id, isOpen, updateList, type, authToken} ){
 
                 <button className="text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800" onClick={submitPost}>Post</button>
             </div>
-        // }
-
 
     }
 

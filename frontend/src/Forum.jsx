@@ -9,14 +9,6 @@ import useFetch from "./useFetch";
 
 export default function Forum(authToken){
 
-    const FORUM_POSTS = [
-        {id: 0, title: "How should I use my savings?", description: "I need help in using my savings since I don't know what to use it on.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod."], type: "p"},
-        {id: 1, title: "How do interest rates work?", description: "I am trying to buy a car but I don't know what interest is.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod.", "hello", "comment3"], type: "p"},
-        {id: 2, title: "Is buying a house worth it?", description: "I want to buy a house but I don't know the benefits of owning one.", comments: [""], type: "p"}
-    ]
-
-    // const [forumList, setForumList] = useState(FORUM_POSTS);
-
     const [forumList, isFetching, errorData, setForumList] = useFetch("forum", authToken)
     const [isOpen, setOpenState] = useState(false);
     const [activeId, setActiveId] = useState(-1);
@@ -68,7 +60,9 @@ export default function Forum(authToken){
         </div>
 
         {isFetching && <p>Loading...</p>}
-        {errorData != "" && <p>{errorData}</p>}
+        <div aria-live="polite">
+          {errorData != "" && <p>{errorData}</p>}
+       </div>
 
         <AddPosts postlist={forumList}></AddPosts>
 
