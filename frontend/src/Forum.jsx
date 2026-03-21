@@ -4,9 +4,10 @@ import Header from "./Header";
 
 import CreatePost from "./CreatePost";
 import Post from "./Post";
+import useFetch from "./useFetch";
 
 
-export default function Forum(){
+export default function Forum(authToken){
 
     const FORUM_POSTS = [
         {id: 0, title: "How should I use my savings?", description: "I need help in using my savings since I don't know what to use it on.", comments: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce euismod."], type: "p"},
@@ -14,28 +15,44 @@ export default function Forum(){
         {id: 2, title: "Is buying a house worth it?", description: "I want to buy a house but I don't know the benefits of owning one.", comments: [""], type: "p"}
     ]
 
-    const [forumList, setForumList] = useState(FORUM_POSTS);
+    // const [forumList, setForumList] = useState(FORUM_POSTS);
+
+    const [forumList, isFetching, errorData, setForumList] = useFetch("forum", authToken)
     const [isOpen, setOpenState] = useState(false);
     const [activeId, setActiveId] = useState(-1);
 
-
-    function addNewComment( comment, id ){
-      const forumListClone = [ ...forumList];
-      forumListClone[id].comments.push(comment);
-      setForumList(forumListClone);
-      setOpenState(false);
-      setActiveId(null);
-    }
-
-    function addNewPost(postTitle, postDesc){
-      const newPost = {id: forumList.length, title: postTitle, description: postDesc, comments: [""], type: "p"};
-      const postListClone = [ ...forumList, newPost];
+     function updateComments( comments, id ){
+      const postListClone = [ ...forumList];
+      for(const post of postListClone){
+        if(post._id == id){
+          console.log("comments update")
+          post.comments = comments;
+        }
+      }
       setForumList(postListClone);
       setOpenState(false);
+      setActiveId(-1);
     }
 
+    function updatePosts(newPost){
+      const postListClone = [...forumList, newPost];
+      setForumList(postListClone)
+      setOpenState(false);
+    }
+
+
+    function updateList(newPost, newComments, postId, type){
+      if(type == "p"){
+        updatePosts(newPost);
+      }
+      else if(type == "c"){
+        updateComments(newComments, postId);
+      }
+    }
+
+
     function AddPosts({postlist}){
-      return postlist.map(post => Post({post}, isOpen, setOpenState, activeId, setActiveId, addNewComment) );
+      return postlist.map(post => Post({post}, isOpen, setOpenState, activeId, setActiveId, authToken, updateList) );
      }
 
 
@@ -47,8 +64,12 @@ export default function Forum(){
         </div>
 
         <div className="flex justify-center">
-            {activeId == -1 && <CreatePost isOpen={isOpen} addNewPost={addNewPost} type={"p"}></CreatePost>}
+            {activeId == -1 && <CreatePost isOpen={isOpen} updateList={updateList} type={"forum"} authToken={authToken}></CreatePost>}
         </div>
+
+        {isFetching && <p>Loading...</p>}
+        {errorData != "" && <p>{errorData}</p>}
+
         <AddPosts postlist={forumList}></AddPosts>
 
     </>

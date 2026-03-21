@@ -2,8 +2,9 @@
 import { useState } from "react";
 import Header from "./Header";
 import Post from "./Post";
+import useFetch from "./useFetch";
 
-export default function Profile(){
+export default function Profile(authToken){
 
     const YOUR_POSTS = [
         {id: 0, title: "Is it worth it to buy a used car instead of a new one?", description: "I need a new car but I don't want to spend too much money", comments: ["Sample comment"], type: "p"},
@@ -13,28 +14,52 @@ export default function Profile(){
 
     const [isOpen, setOpenState] = useState(false);
     const [activeId, setActiveId] = useState(-1);
-    const [postList, setPostList] = useState(YOUR_POSTS);
+    //const [postList, setPostList] = useState(YOUR_POSTS);
 
+    const [postList, isFetching, errorData, setPostList] = useFetch("profile", authToken)
 
-    function addNewComment( comment, id ){
-      const forumListClone = [ ...postList];
-      forumListClone[id].comments.push(comment);
-      setPostList(forumListClone);
+    function updateComments( comments, id ){
+      const postListClone = [ ...postList];
+      for(const post of postListClone){
+        if(post._id == id){
+          console.log("comments update")
+          post.comments = comments;
+        }
+      }
+      setPostList(postListClone);
       setOpenState(false);
-      setActiveId(null);
+      setActiveId(-1);
+    }
+
+    function updatePosts(newPost){
+      const postListClone = [...postList, newPost];
+      setPostList(postListClone)
+      setOpenState(false);
+    }
+
+
+    function updateList(newPost, newComments, postId, type){
+      if(type === "p"){
+        updatePosts(newPost);
+      }
+      else if(type === "c"){
+        updateComments(newComments, postId);
+      }
     }
 
     function AddPosts({postlist}){
-      return postlist.map(post => Post({post}, isOpen, setOpenState, activeId, setActiveId, addNewComment) );
+      return postlist.map(post => Post({post}, isOpen, setOpenState, activeId, setActiveId, authToken, updateList));
      }
 
     return <>
 
         <h1 className="text-3xl">Your Profile</h1>
         <h2 className="text-2xl">Your posts</h2>
-        {/* Forum */}
 
+        {isFetching && <p>Loading...</p>}
+        {errorData != "" && <p>{errorData}</p>}
         <AddPosts postlist={postList}></AddPosts>
+        {postList.length == 0 && <p>You have no posts</p>}
 
 
     </>

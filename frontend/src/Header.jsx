@@ -7,7 +7,8 @@ export default function Header(){
         { id: 0, link: "/", name: "Home"},
         { id: 1, link: "/Finances", name: "Finances"},
         { id: 2, link: "/Forum", name: "Forum"},
-        { id: 3, link: "/Login", name: "Profile"},
+        { id: 3, link: "/Profile", name: "Profile"},
+        { id: 4, link: "/Login", name: "Login"}
         ];
 
     const [isDark, setDarkMode] = useState(localStorage.getItem("darkmode"));
@@ -46,7 +47,7 @@ export default function Header(){
 
     return <header className="p-4 border-b border-black">
             <nav className="flex justify-between gap-3 flex-wrap">
-                <div>
+                <div className="flex flex-wrap">
                     <AddLinks linklist={LINK_LIST}></AddLinks>
                 </div>
                 <div className="flex gap-1">

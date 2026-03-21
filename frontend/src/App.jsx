@@ -12,17 +12,36 @@ import Forum from "./Forum.jsx";
 import Profile from "./Profile.jsx";
 import Login from "./Login.jsx";
 import WebsiteLayout from "./WebsiteLayout.jsx";
+import { ProtectedRoute } from "./ProtectedRoute.jsx";
+import { VALID_ROUTES } from "../../shared/ValidRoutes.js";
 
 
 
 function App() {
+    const [authToken, setAuthToken] = useState("");
+
+
     return <Routes>
-      <Route path="/" element={<WebsiteLayout />}>
-        <Route index element={<Home />}/>
-        <Route path="/Finances" element={<Finances />} />
-        <Route path="/Forum" element={<Forum />} />
-        <Route path="/Profile" element={<Profile />} />
-        <Route path="/Login" element={<Login />} />
+      <Route path={VALID_ROUTES.HOME} element={<WebsiteLayout />}>
+
+        <Route index element={<ProtectedRoute authToken={authToken}>
+            <Home authToken={authToken}></Home>
+        </ProtectedRoute>}/>
+
+        <Route path={VALID_ROUTES.FINANCES} element={<ProtectedRoute authToken={authToken}>
+            <Finances authToken={authToken}></Finances>
+        </ProtectedRoute>} />
+
+        <Route path={VALID_ROUTES.FORUM} element={<ProtectedRoute authToken={authToken}>
+          <Forum authToken={authToken}></Forum>
+        </ProtectedRoute>} />
+
+        <Route path={VALID_ROUTES.PROFILE} element={<ProtectedRoute authToken={authToken}>
+          <Profile authToken={authToken}></Profile>
+        </ProtectedRoute>} />
+
+        <Route path={VALID_ROUTES.LOGIN} element={<Login isRegistering={false} setAuthToken={setAuthToken}/>} />
+        <Route path={VALID_ROUTES.REGISTER} element={<Login isRegistering={true} setAuthToken={setAuthToken}/>} />
       </Route>
 
     </Routes>
